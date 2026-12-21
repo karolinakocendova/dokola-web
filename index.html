@@ -147,6 +147,42 @@
   </div>
 </section>
 
+<!-- VIDEA -->
+<!-- Až budou videa hotová: do data-youtube doplň ID videa z YouTube (část za "v=" v odkazu)
+     (např. https://www.youtube.com/watch?v=ABC123 → data-youtube="ABC123"). Štítek „Připravujeme“ pak sám zmizí
+     a dlaždice se přepne na přehrávání. Víc videí stejného typu = zkopíruj dlaždici. -->
+<section id="videa" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Videa z festivalu</span>
+      <h2>Dokola v pohybu</h2>
+      <p>Aftermovie, módní přehlídka, rozhovory z mola i stand-up. Videa právě stříháme, brzy je tu najdeš.</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-tile video-main reveal" data-youtube="" style="background-image:linear-gradient(180deg,rgba(12,40,38,.15),rgba(12,40,38,.75)),url(img/gallery/festival-20.jpg)">
+        <span class="video-soon">Připravujeme</span>
+        <span class="video-play" aria-hidden="true"></span>
+        <div class="video-cap"><span class="video-kind">Aftermovie</span><h3>Dva dny Dokola za pár minut</h3></div>
+      </div>
+      <div class="video-tile video-orange reveal" data-youtube="">
+        <span class="video-soon">Připravujeme</span>
+        <span class="video-play" aria-hidden="true"></span>
+        <div class="video-cap"><span class="video-kind">Módní přehlídka</span><h3>Ze sekáče na molo</h3></div>
+      </div>
+      <div class="video-tile video-ink reveal" data-youtube="">
+        <span class="video-soon">Připravujeme</span>
+        <span class="video-play" aria-hidden="true"></span>
+        <div class="video-cap"><span class="video-kind">Rozhovory</span><h3>Rozhovory z přehlídky</h3></div>
+      </div>
+      <div class="video-tile video-teal reveal" data-youtube="">
+        <span class="video-soon">Připravujeme</span>
+        <span class="video-play" aria-hidden="true"></span>
+        <div class="video-cap"><span class="video-kind">Stand-up</span><h3>První stand-up o cirkularitě</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- KLÍČOVÁ ZJIŠTĚNÍ -->
 <section id="vysledky" style="padding-top:0">
   <div class="wrap">
@@ -484,6 +520,16 @@
   document.getElementById('exhClose').addEventListener('click', closeExhModal);
   exhOverlay.addEventListener('click', (e)=>{ if(e.target===exhOverlay) closeExhModal(); });
   document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeExhModal(); });
+</script>
+<script>
+// Videa: dlaždice s vyplněným data-youtube se po kliknutí přehraje (youtube-nocookie)
+document.querySelectorAll('.video-tile[data-youtube]').forEach(function(t){
+  var id=t.getAttribute('data-youtube').trim(); if(!id) return;
+  t.classList.add('is-ready'); var soon=t.querySelector('.video-soon'); if(soon) soon.remove(); t.setAttribute('role','button'); t.setAttribute('tabindex','0');
+  var h=t.querySelector('h3'); t.setAttribute('aria-label','Přehrát video: '+(h?h.textContent:''));
+  function play(){ t.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0" title="'+(h?h.textContent:'Video')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; t.classList.add('is-playing'); }
+  t.addEventListener('click',play); t.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();play();} });
+});
 </script>
 <script src="consent.js" defer></script>
 </body>

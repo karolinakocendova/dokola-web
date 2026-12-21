@@ -37,3 +37,10 @@ V programu jsou pomlčky `—` místo časů. Až budeš mít harmonogram, nahra
 
 ## Barvy (kdyby ses chtěla hrabat)
 Všechny v `shared.css` nahoře v `:root` — týrkysová, oranžová, krémová, tmavá. Změna na jednom místě se promítne všude.
+
+**Videa z festivalu**
+V `index.html` je sekce „Dokola v pohybu“ (`id="videa"`) se čtyřmi dlaždicemi: aftermovie, módní přehlídka, rozhovory z přehlídky a stand-up. Až bude video na YouTube:
+- najdi u dané dlaždice `data-youtube=""` a doplň ID videa (z `https://www.youtube.com/watch?v=ABC123` je to `ABC123`)
+- štítek „Připravujeme“ zmizí sám a po kliknutí se video přehraje přímo na stránce
+- víc videí stejného typu (třeba víc rozhovorů) = zkopíruj celou dlaždici `<div class="video-tile ...">…</div>`
+- až budou venku všechna videa, uprav i úvodní větu sekce („Videa právě stříháme…“)
